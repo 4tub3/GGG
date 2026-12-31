@@ -156,33 +156,6 @@ body.png-singto .avatar.singto::before{content:""!important;position:absolute;in
 .game-hint{top:44px}
 .count{position:absolute;left:50%;top:76px;transform:translateX(-50%);z-index:6;background:#fff3df;color:#4a3830;padding:7px 18px;border-radius:20px;font:600 15px Kanit,sans-serif;white-space:nowrap;box-shadow:0 0 24px #ffd98a88}
 .boom{position:absolute;width:8px;height:8px;border-radius:50%;z-index:7;pointer-events:none;box-shadow:0 0 10px 3px currentColor;background:currentColor}
-
-.world{width:100%;height:100%;aspect-ratio:auto}.world-wrap{padding:4px}
-#town{position:absolute;left:0;top:0;width:2200px;height:1100px;background:radial-gradient(circle,#ffffff22 2px,transparent 3px) 0 0/46px 46px,#5f8f68}
-.sky,.road,.pond,.shop,.deco,.pet,.bench,.tapstar,.hung{position:absolute}
-.sky{width:100%;height:40%;background:radial-gradient(circle,#fff8 1px,transparent 2px) 0 0/90px 70px,linear-gradient(#23255a,#6b5590 70%,#e79b95)}
-.road{width:100%;height:90px;background:#e8d3a7;border-block:8px solid #cdb58a}.road.v{width:100px;height:70%;border:0}
-.pond{width:300px;height:170px;border-radius:50%;background:#8cc8e8;border:10px solid #f1e2c4;font-size:40px;padding:40px 60px}
-.shop{width:190px;transform:translate(-50%,-70%);filter:drop-shadow(0 8px 6px #0005);text-align:center}
-.shop b{display:block;height:70px;clip-path:polygon(50% 0,100% 100%,0 100%)}
-.shop span{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:flex-end;height:125px;border-radius:0 0 12px 12px;color:#4a3830}
-.shop em{width:100%;align-self:center;font:600 16px Kanit;font-style:normal}
-.shop i{width:40px;height:40px;margin-bottom:22px;border-radius:20px 20px 4px 4px;background:#ffe79a;box-shadow:0 0 20px #ffd98a}
-.shop u{width:40px;height:62px;border-radius:20px 20px 0 0;background:#8d5f68}
-.deco{font-size:38px;transform:translate(-50%,-80%);pointer-events:none}.big{font-size:72px}
-.pet{font-size:34px;animation:roam 14s ease-in-out infinite alternate}@keyframes roam{50%{translate:120px -15px}to{translate:240px 10px;scale:-1 1}}
-.bench{width:120px;height:44px;transform:translate(-50%,-20%);background:linear-gradient(#b98262 0 40%,#8a5c46 40% 60%,#b98262 60%);border-radius:8px}
-.bench small{position:absolute;top:48px;width:100%;text-align:center;font:11px Kanit}
-.seated .avatar{clip-path:inset(-10% -10% 14% -10%);translate:0 12px}
-.tapstar{font-size:30px;animation:twinkle .8s infinite alternate;cursor:pointer;padding:6px}
-.hung{width:90px;transform:translate(-50%,0);animation:swing 2.5s ease-in-out infinite alternate}.hung img{width:100%;filter:drop-shadow(0 0 8px #ffe66d)}
-@keyframes swing{from{rotate:-7deg}to{rotate:7deg}}
-.say{position:absolute;bottom:105%;left:50%;translate:-50% 0;width:max-content;max-width:180px;background:#fff;color:#4a3830;border-radius:14px;padding:6px 10px;font:13px Kanit;overflow-wrap:anywhere}
-.fun{position:absolute;left:8px;bottom:8px;z-index:12;display:flex;gap:6px}
-.fun button,.fun span,.pad button{border:0;border-radius:16px;background:#fff3df;color:#4a3830;padding:9px 13px;font:13px Kanit}
-.pad{display:none;position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:30;background:#2f2b55;padding:12px;border-radius:18px;text-align:center;width:230px}
-.pad.show{display:block}.pad canvas{display:block;margin:8px auto;background:#191a38;border-radius:12px;touch-action:none}.pad button{margin:0 3px}
-@media(max-height:560px){.pad canvas{width:130px;height:130px}}
 </style>
 </head>
 <body>
@@ -201,6 +174,11 @@ body.png-singto .avatar.singto::before{content:""!important;position:absolute;in
 <header class="game-top"><div class="game-brand">OUR LITTLE <span>UNIVERSE</span></div>
 <div class="top-actions"><button class="small-btn" onclick="toggleTogether()">TOGETHER</button><button class="small-btn" onclick="toggleMessage()">MESSAGE</button><button class="small-btn" onclick="leaveGame()">EXIT</button></div></header>
 <div class="world-wrap"><div class="world" id="world">
+<div class="world-bg"></div><div class="moon"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="path"></div>
+<div class="house"><div class="roof"></div><div class="door"></div><div class="window"></div><div class="window w2"></div></div>
+<div class="tree t1"></div><div class="tree t2"></div><div class="lamp"></div>
+<div class="decoration sign">OUR LITTLE TOWN</div><div class="decoration ground-label">HAPPY NEW YEAR 2027</div>
+<div class="snow"></div><div class="game-hint">เดินเล่นในเมืองของเรากัน</div>
 <div class="player self" id="selfPlayer"><div class="avatar stamp" id="selfAvatar"><div class="hair"></div><div class="face"></div><div class="eyes"></div><div class="glasses"></div><div class="bow"></div><div class="smile"></div><div class="body"></div></div><div class="player-name" id="selfName">แสตมป์</div></div>
 <div id="otherPlayers"></div>
 <div class="message-panel" id="messagePanel"><b>ส่งข้อความถึงกัน</b><input id="messageText" maxlength="200" placeholder="พิมพ์ข้อความ..."><button onclick="sendMessage()">ส่งข้อความ</button><p id="messageStatus" style="font-size:11px"></p></div>
@@ -212,7 +190,7 @@ body.png-singto .avatar.singto::before{content:""!important;position:absolute;in
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,signInAnonymously} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,doc,setDoc,getDoc,onSnapshot,collection,addDoc,increment,
+import {getFirestore,doc,setDoc,getDoc,onSnapshot,collection,addDoc,
  serverTimestamp,query,orderBy,limit} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const app=initializeApp({
@@ -280,7 +258,6 @@ window.enterGame=async function(selected){
   drawSelf();
   listenOther();
   listenMessages();
-  listenFun();
   beatTimer=setInterval(()=>{
    if(!document.hidden)save({online:true,beat:Date.now()});
    drawOther();
@@ -326,8 +303,6 @@ function drawOther(){
   }
   if(p.dataset.pos&&p.dataset.pos!==other.x+","+other.y){p.classList.add("walking");clearTimeout(p.t);p.t=setTimeout(()=>p.classList.remove("walking"),350)}
   p.dataset.pos=other.x+","+other.y;
-  p.classList.toggle("seated",!!other.seat);
-  if(other.fw&&Date.now()-other.fw<8000&&p.dataset.fw!=other.fw){p.dataset.fw=other.fw;fire()}
   p.style.left=other.x+"%";
   p.style.top=other.y+"%";
  }
@@ -336,7 +311,7 @@ function drawOther(){
 }
 
 function isNear(){
- return isOnline(other)&&Math.hypot(x-other.x,y-other.y)<8;
+ return isOnline(other)&&Math.hypot(x-other.x,y-other.y)<19;
 }
 
 function updateStatus(){
@@ -354,9 +329,8 @@ function savePosition(){
 }
 
 function move(dx,dy){
- if(seated){seated=false;$("selfPlayer").classList.remove("seated");save({seat:false})}
- x=Math.max(5,Math.min(95,x+dx*.7));
- y=Math.max(48,Math.min(90,y+dy*1.1));
+ x=Math.max(5,Math.min(95,x+dx*1.25));
+ y=Math.max(15,Math.min(90,y+dy*1.25));
  drawSelf();
  $("selfPlayer").classList.add("walking");
  clearTimeout(moveTimer);
@@ -431,7 +405,6 @@ function listenMessages(){
  stops.push(onSnapshot(q,snap=>snap.forEach(d=>{
   const m=d.data();
   $("messageStatus").textContent=NAMES[m.role]+": "+m.text;
-  if(m.createdAt&&Date.now()-m.createdAt.toMillis()<15000)bubble(m.role===role?$("selfPlayer"):$("otherPlayer"),m.text);
  }),console.error));
 }
 
@@ -463,69 +436,6 @@ document.addEventListener("visibilitychange",()=>{
  save({online:!document.hidden,beat:Date.now()});
 });
 addEventListener("pagehide",()=>save({online:false}));
-
-/* ---------- เมืองกว้าง ---------- */
-const town=document.createElement("div");town.id="town";$("world").prepend(town);
-town.append($("selfPlayer"),$("otherPlayers"));
-const put=(cls,x,y,html="",z)=>{const e=document.createElement("div");e.className=cls;e.innerHTML=html;e.style.left=x+"%";e.style.top=y+"%";if(z)e.style.zIndex=z;town.appendChild(e);return e};
-put("sky",0,0);put("road",0,55);put("road v",48,30);put("pond",72,72,"🦆");
-[["#ffd9c4","#d9728a",9,42,"🧁 ร้านขนม"],["#e4dcff","#7568b8",25,39,"📚 ร้านหนังสือ"],["#d6f0df","#4f9a8a",39,43,"☕ คาเฟ่"],["#fff0b8","#e0925a",62,41,"📷 ร้านถ่ายรูป"],["#cfe6ff","#5f7fb8",77,38,"🏠 บ้านของเรา"],["#ffd5dd","#b9628f",92,43,"💐 ร้านดอกไม้"]]
- .forEach(([w,r,x,y,n])=>put("shop",x,y,`<b style="background:${r}"></b><span style="background:${w}"><em>${n}</em><i></i><u></u><i></i></span>`));
-for(let i=0;i<46;i++){const x=(i*37)%97+1,y=62+(i*53)%35;if(Math.abs(x-50)>6&&Math.abs(x-27)>8&&!(x>66&&x<88&&y>68&&y<88))put("deco",x,y,["🌷","🌳","🌼","🌸","🍄","🌲"][i%6])}
-[["🍡",14,66],["🏮",33,52],["🏮",66,52],["⛲",50,70],["🎄",57,45],["🍢",88,62],["🎡",6,78]].forEach(([t,x,y])=>put("deco big",x,y,t));
-["🐈","🐕","🐈‍⬛","🐇"].forEach((t,i)=>put("pet",15+i*20,58+i*9,t).style.animationDelay=-i*3+"s");
-
-let seated=false,walkTimer;
-const goTo=(tx,ty,done)=>{clearInterval(walkTimer);walkTimer=setInterval(()=>{const dx=tx-x,dy=ty-y,d=Math.hypot(dx,dy);if(d<1){clearInterval(walkTimer);done&&done();return}move(dx/d,dy/d)},90)};
-[[20,84],[27,84],[34,84]].forEach(([bx,by])=>put("bench",bx,by,"<small>แตะเพื่อนั่งดูพลุ</small>").onclick=e=>{e.stopPropagation();goTo(bx,by,()=>{seated=true;$("selfPlayer").classList.add("seated");save({seat:true,x,y});fire()})});
-town.addEventListener("click",e=>{const r=town.getBoundingClientRect();goTo((e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100)});
-document.addEventListener("keydown",()=>clearInterval(walkTimer));
-document.querySelectorAll(".control-btn").forEach(b=>b.addEventListener("pointerdown",()=>clearInterval(walkTimer)));
-
-(function follow(){
- const w=$("world"),s=$("selfPlayer");
- const cx=Math.min(0,Math.max(w.clientWidth-town.offsetWidth,w.clientWidth/2-s.offsetLeft));
- const cy=Math.min(0,Math.max(w.clientHeight-town.offsetHeight,w.clientHeight*.6-s.offsetTop));
- town.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(follow);
-})();
-
-/* ปุ่มเล่น */
-const bar=document.createElement("div");bar.className="fun";$("world").appendChild(bar);
-bar.innerHTML='<button>✏️ วาดดาว</button><button>🎆 จุดพลุ</button><span>⭐ 0</span>';
-const [drawBtn,fireBtn,score]=bar.children;
-function fire(){window.boom();setTimeout(window.boom,350)}
-fireBtn.onclick=()=>{fire();save({fw:Date.now()})};
-
-/* กดดาว */
-const countRef=doc(db,"rooms",ROOM_ID,"extra","stars");
-function drop(){const s=put("tapstar",5+Math.random()*90,52+Math.random()*43,"⭐",9);
- s.onclick=e=>{e.stopPropagation();s.remove();if(role)setDoc(countRef,{n:increment(1)},{merge:true}).catch(console.error);setTimeout(drop,4000)}}
-for(let i=0;i<8;i++)drop();
-
-/* วาดดาว */
-const pad=document.createElement("div");pad.className="pad";$("world").appendChild(pad);
-pad.innerHTML='<b>วาดดาวของเรา แล้วแขวนบนฟ้า</b><canvas width="180" height="180"></canvas><div><button>แขวนบนฟ้า</button><button>ปิด</button></div>';
-const cv=pad.querySelector("canvas"),g=cv.getContext("2d"),[hang,close]=pad.querySelectorAll("button");
-let pen=false,drawn=false;
-const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*180/r.width,(e.clientY-r.top)*180/r.height]};
-cv.onpointerdown=e=>{pen=drawn=true;cv.setPointerCapture(e.pointerId);g.strokeStyle="#ffe66d";g.lineWidth=7;g.lineCap=g.lineJoin="round";g.beginPath();g.moveTo(...pos(e))};
-cv.onpointermove=e=>{if(pen){g.lineTo(...pos(e));g.stroke()}};
-cv.onpointerup=cv.onpointercancel=()=>pen=false;
-drawBtn.onclick=()=>pad.classList.toggle("show");close.onclick=()=>pad.classList.remove("show");
-hang.onclick=async()=>{if(!drawn||!role)return;
- try{await addDoc(collection(db,"rooms",ROOM_ID,"drawings"),{img:cv.toDataURL(),x:3+Math.random()*92,y:6+Math.random()*16,createdAt:serverTimestamp()});
-  g.clearRect(0,0,180,180);drawn=false;pad.classList.remove("show")}catch(e){alert("แขวนไม่สำเร็จ: "+e.message)}};
-
-/* ฟังข้อมูลร่วมกัน */
-let skyOn=false;const hung=new Set();
-function listenFun(){
- stops.push(onSnapshot(countRef,s=>score.textContent="⭐ "+(s.data()?.n||0),console.error));
- stops.push(onSnapshot(query(collection(db,"rooms",ROOM_ID,"drawings"),orderBy("createdAt","desc"),limit(30)),snap=>snap.forEach(d=>{
-  if(hung.has(d.id))return;hung.add(d.id);const m=d.data();
-  if(String(m.img).startsWith("data:image/png")){const i=new Image();i.src=m.img;put("hung",m.x,m.y).appendChild(i)}
- }),console.error));
-}
-function bubble(el,text){if(!el)return;el.querySelector(".say")?.remove();const b=document.createElement("div");b.className="say";b.textContent=text;el.appendChild(b);setTimeout(()=>b.remove(),7000)}
 </script>
 <script>
 // ใช้รูปที่วาดเอง (.png) ก่อน ถ้าไม่มีค่อยใช้ .svg
@@ -546,7 +456,6 @@ const colors=["#ffe083","#ff9fbe","#a9dcff","#c9f0a8"];
 const string=el("div","lights");
 for(let i=0;i<14;i++)el("i","",string).style.setProperty("--c",colors[i%4]);
 const count=el("div","count"),end=new Date("2027-01-01T00:00:00+07:00").getTime();
-window.boom=boom;
 function boom(){
  const x=15+Math.random()*70,y=12+Math.random()*28,c=colors[Math.random()*4|0];
  for(let i=0;i<22;i++){
